@@ -4,10 +4,10 @@
 
 | Path | What it returns |
 |---|---|
-| `/` | Hello message and version |
+| `/` | Hello message |
 | `/health` | `{"status": "ok"}` (used for health checks) |
 | `/info` | Hostname (container or pod name) and `APP_ENV` |
-| `/items/{item_id}` | Example path parameter with type checking |
+| `/item/{item_id}` | Example path parameter with type checking |
 
 ## Run locally with Docker
 
