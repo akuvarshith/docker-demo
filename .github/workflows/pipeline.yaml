@@ -37,3 +37,34 @@ jobs:
 
       - name: Run the tests
         run: python -m pytest
+
+  build:
+    name: Build the image and test it
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Build the Docker image
+        run: docker build -t docker-demo:ci .
+
+      - name: Start a container from the image
+        run: docker run -d --name demo -p 8000:8000 docker-demo:ci
+
+      - name: Wait a few seconds for the app to start
+        run: sleep 5
+
+      - name: Check the home page
+        run: curl --fail --silent --show-error http://localhost:8000/
+
+      - name: Check the health endpoint
+        run: curl --fail --silent --show-error http://localhost:8000/health
+
+      - name: Show the container logs
+        if: always()
+        run: docker logs demo
+
+      - name: Remove the container
+        if: always()
+        run: docker rm -f demo
